@@ -1,0 +1,61 @@
+id	rules	args	expectedOut	actualOut	expectedErr	actualErr	expectedExit	actualExit	status	boundary
+T01	R01,R02,R03,R04,R05,R07,R09,R10	["C2F","0"]	32.00 F\n	32.00 F\n			0	0	PASS	-
+T02	R02,R03,R04,R06,R08,R09,R10	["F2C","32"]	0.00 C\n	0.00 C\n			0	0	PASS	Точный ноль
+T03	R05,R07,R09,R10	["C2F","100"]	212.00 F\n	212.00 F\n			0	0	PASS	-
+T04	R06,R08,R09,R10	["F2C","212"]	100.00 C\n	100.00 C\n			0	0	PASS	-
+T05	R05,R07,R09,R10	["C2F","-40"]	-40.00 F\n	-40.00 F\n			0	0	PASS	-
+T06	R06,R08,R09,R10	["F2C","-40"]	-40.00 C\n	-40.00 C\n			0	0	PASS	-
+T07	R06,R08,R09,R10	["F2C","0"]	-17.78 C\n	-17.78 C\n			0	0	PASS	-
+T08	R04,R05,R07,R09,R10	["C2F","+000001.5"]	34.70 F\n	34.70 F\n			0	0	PASS	Шесть цифр до точки
+T09	R04,R06,R08,R09,R10	["F2C","-000004.00"]	-20.00 C\n	-20.00 C\n			0	0	PASS	Шесть цифр до точки
+T10	R04,R05,R10	["C2F","-273.151"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 ниже минимума °C
+T11	R05,R07,R09,R10	["C2F","-273.15"]	-459.67 F\n	-459.67 F\n			0	0	PASS	Минимум °C
+T12	R05,R07,R09,R10	["C2F","-273.149"]	-459.67 F\n	-459.67 F\n			0	0	PASS	На 0.001 выше минимума °C
+T13	R05,R07,R09,R10	["C2F","999.999"]	1832.00 F\n	1832.00 F\n			0	0	PASS	На 0.001 ниже максимума °C
+T14	R05,R07,R09,R10	["C2F","1000"]	1832.00 F\n	1832.00 F\n			0	0	PASS	Максимум °C
+T15	R04,R05,R10	["C2F","1000.001"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 выше максимума °C
+T16	R04,R06,R10	["F2C","-459.671"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 ниже минимума °F
+T17	R06,R08,R09,R10	["F2C","-459.67"]	-273.15 C\n	-273.15 C\n			0	0	PASS	Минимум °F
+T18	R06,R08,R09,R10	["F2C","-459.669"]	-273.15 C\n	-273.15 C\n			0	0	PASS	На 0.001 выше минимума °F
+T19	R06,R08,R09,R10	["F2C","999.999"]	537.78 C\n	537.78 C\n			0	0	PASS	На 0.001 ниже максимума °F
+T20	R06,R08,R09,R10	["F2C","1000"]	537.78 C\n	537.78 C\n			0	0	PASS	Максимум °F
+T21	R04,R06,R10	["F2C","1000.001"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 выше максимума °F
+T22	R05,R07,R09,R10	["C2F","0.024"]	32.04 F\n	32.04 F\n			0	0	PASS	Чуть ниже 32.045
+T23	R05,R07,R09,R10	["C2F","0.025"]	32.05 F\n	32.05 F\n			0	0	PASS	Ровно 32.045
+T24	R05,R07,R09,R10	["C2F","0.026"]	32.05 F\n	32.05 F\n			0	0	PASS	Чуть выше 32.045
+T25	R05,R07,R09,R10	["C2F","-20.026"]	-4.05 F\n	-4.05 F\n			0	0	PASS	Чуть ниже −4.045
+T26	R05,R07,R09,R10	["C2F","-20.025"]	-4.05 F\n	-4.05 F\n			0	0	PASS	Ровно −4.045
+T27	R05,R07,R09,R10	["C2F","-20.024"]	-4.04 F\n	-4.04 F\n			0	0	PASS	Чуть выше −4.045
+T28	R06,R08,R09,R10	["F2C","32.080"]	0.04 C\n	0.04 C\n			0	0	PASS	Чуть ниже 0.045
+T29	R06,R08,R09,R10	["F2C","32.081"]	0.05 C\n	0.05 C\n			0	0	PASS	Ровно 0.045
+T30	R06,R08,R09,R10	["F2C","32.082"]	0.05 C\n	0.05 C\n			0	0	PASS	Чуть выше 0.045
+T31	R06,R08,R09,R10	["F2C","31.918"]	-0.05 C\n	-0.05 C\n			0	0	PASS	Чуть ниже −0.045
+T32	R06,R08,R09,R10	["F2C","31.919"]	-0.05 C\n	-0.05 C\n			0	0	PASS	Ровно −0.045
+T33	R06,R08,R09,R10	["F2C","31.920"]	-0.04 C\n	-0.04 C\n			0	0	PASS	Чуть выше −0.045
+T34	R05,R07,R09,R10	["C2F","-17.778"]	0.00 F\n	0.00 F\n			0	0	PASS	Округление −0.0004 до нуля
+T35	R06,R08,R09,R10	["F2C","31.999"]	0.00 C\n	0.00 C\n			0	0	PASS	Округление отрицательного числа до нуля
+T36	R04,R05,R07,R09,R10	["C2F","-0.000"]	32.00 F\n	32.00 F\n			0	0	PASS	Ноль со знаком на входе
+T37	R02,R10	[]	ERR ARGS\n	ERR ARGS\n			2	2	PASS	Нет аргументов
+T38	R02,R10	["F2C"]	ERR ARGS\n	ERR ARGS\n			2	2	PASS	Один аргумент
+T39	R02,R10	["C2F","5","6"]	ERR ARGS\n	ERR ARGS\n			2	2	PASS	Три аргумента
+T40	R02,R03,R04,R10	["K2C","bad","0"]	ERR ARGS\n	ERR ARGS\n			2	2	PASS	ARGS перед UNIT и NUMBER
+T41	R03,R10	["c2f","0"]	ERR UNIT\n	ERR UNIT\n			2	2	PASS	-
+T42	R03,R10	["F2c","32"]	ERR UNIT\n	ERR UNIT\n			2	2	PASS	-
+T43	R03,R04,R10	["K2C","bad"]	ERR UNIT\n	ERR UNIT\n			2	2	PASS	UNIT перед NUMBER
+T44	R03,R10	[" C2F","1001"]	ERR UNIT\n	ERR UNIT\n			2	2	PASS	UNIT перед RANGE
+T45	R04,R10	["C2F",""]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Пустой второй аргумент
+T46	R04,R10	["F2C"," 32"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Пробел в начале
+T47	R04,R10	["C2F","0 "]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Пробел в конце
+T48	R04,R10	["C2F","1,5"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	-
+T49	R04,R10	["F2C","1e2"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	-
+T50	R04,R10	["C2F","１２"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Цифры вне ASCII
+T51	R04,R10	["C2F",".5"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Нет цифр до точки
+T52	R04,R10	["F2C","1."]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Нет цифр после точки
+T53	R04,R10	["C2F","+"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Знак без цифр
+T54	R04,R10	["F2C","0.1234"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Четыре цифры после точки
+T55	R04,R10	["C2F","0000001"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Семь цифр с ведущими нулями
+T56	R04,R05,R10	["C2F","1000000"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	NUMBER перед RANGE
+T57	R04,R05,R10	["C2F","999999"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	Шесть цифр вне диапазона °C
+T58	R04,R06,R10	["F2C","-999999.999"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	Шесть и три цифры вне диапазона °F
+T59	R04,R06,R10	["F2C","1000.0001"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	NUMBER перед RANGE
+T60	R04,R10	["F2C","32x"]	ERR NUMBER\n	ERR NUMBER\n			2	2	PASS	Лишний символ в конце

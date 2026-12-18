@@ -1,0 +1,13 @@
+id	rules	args	expectedOut	actualOut	expectedErr	actualErr	expectedExit	actualExit	status	boundary
+T10	R04,R05,R10	["C2F","-273.151"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 ниже минимума °C
+T11	R05,R07,R09,R10	["C2F","-273.15"]	-459.67 F\n	-459.67 F\n			0	0	PASS	Минимум °C
+T12	R05,R07,R09,R10	["C2F","-273.149"]	-459.67 F\n	-459.67 F\n			0	0	PASS	На 0.001 выше минимума °C
+T13	R05,R07,R09,R10	["C2F","999.999"]	1832.00 F\n	1832.00 F\n			0	0	PASS	На 0.001 ниже максимума °C
+T14	R05,R07,R09,R10	["C2F","1000"]	1832.00 F\n	1832.00 F\n			0	0	PASS	Максимум °C
+T15	R04,R05,R10	["C2F","1000.001"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 выше максимума °C
+T16	R04,R06,R10	["F2C","-459.671"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 ниже минимума °F
+T17	R06,R08,R09,R10	["F2C","-459.67"]	-273.15 C\n	-273.15 C\n			0	0	PASS	Минимум °F
+T18	R06,R08,R09,R10	["F2C","-459.669"]	-273.15 C\n	-273.15 C\n			0	0	PASS	На 0.001 выше минимума °F
+T19	R06,R08,R09,R10	["F2C","999.999"]	537.78 C\n	537.78 C\n			0	0	PASS	На 0.001 ниже максимума °F
+T20	R06,R08,R09,R10	["F2C","1000"]	537.78 C\n	537.78 C\n			0	0	PASS	Максимум °F
+T21	R04,R06,R10	["F2C","1000.001"]	ERR RANGE\n	ERR RANGE\n			2	2	PASS	На 0.001 выше максимума °F

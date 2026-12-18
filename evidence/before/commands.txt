@@ -1,0 +1,23 @@
+Метка проверки before
+2026-12-18 11:01:40 UTC
+$ java -version
+openjdk version "17.0.20.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Corretto-17.0.20.12.1 (build 17.0.20.1+12-LTS)
+OpenJDK 64-Bit Server VM Corretto-17.0.20.12.1 (build 17.0.20.1+12-LTS, mixed mode, sharing)
+$ javac -version
+javac 17.0.20.1
+$ javac -encoding UTF-8 --release 17 -d build/before evidence/before/Temperature.java
+exit=0
+$ java -cp build/before Temperature C2F 0
+32.00 F
+exit=0
+$ awk 'NF {n++} END {print n}' evidence/before/Temperature.java
+51
+$ jdeps -s build/before/Temperature.class
+Temperature.class -> java.base
+$ java tests/RunCases.java evidence/before/Temperature.java build/before > evidence/before/results.tsv
+source_sha256=af849bef6b6c2e54cb945782ebdd02ede135cf80510f16334a05041a22acf547
+suite_sha256=6168aebf20031e0fb6c77b3a417b4e9fa644b40f61b7e09a419c73562de68f32
+class_sha256=10528006638e9e6fac5ce29dea6fd6d6cf267e5178b0395efea6b370644ab34a
+TOTAL=60 PASS=58 FAIL=2
+exit=1
