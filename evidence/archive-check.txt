@@ -1,0 +1,68 @@
+Контрольная распаковка 18.12.2026 в 14:13 МСК
+
+В чистой временной папке выполнены 13 команд из README.txt.
+При проверке контрольного комплекта до добавления этой записи все
+распакованные файлы побайтно совпали с упакованными. Получены те же
+протоколы, что в evidence/final/results.tsv, evidence/before/results.tsv,
+evidence/after/related.tsv и evidence/after/results.tsv.
+Код 1 ожидается только для проверки испорченной учебной копии.
+Код 2 в отдельном примере ожидается для недопустимой температуры.
+Хеш ZIP и результат повторной проверки после дополнения журнала
+и сохранения этой записи приведены в акте приёмки в отдельном отчёте.
+
+$ java -version
+openjdk version "17.0.20.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Corretto-17.0.20.12.1 (build 17.0.20.1+12-LTS)
+OpenJDK 64-Bit Server VM Corretto-17.0.20.12.1 (build 17.0.20.1+12-LTS, mixed mode, sharing)
+exit=0
+$ javac -version
+javac 17.0.20.1
+exit=0
+$ javac -encoding UTF-8 --release 17 -d build src/Temperature.java
+exit=0
+$ java -cp build Temperature C2F 0
+32.00 F
+exit=0
+$ java -cp build Temperature F2C -459.67
+-273.15 C
+exit=0
+$ java -cp build Temperature C2F -273.151
+ERR RANGE
+exit=2
+$ java tests/RunCases.java src/Temperature.java build > actual.tsv
+source_sha256=ecc68146a905dbb3006b2c13e1b49324b66e7126b3403c85e6692388f61c7096
+suite_sha256=6168aebf20031e0fb6c77b3a417b4e9fa644b40f61b7e09a419c73562de68f32
+class_sha256=a2d89e93dc137288379a538b8d6e5cba59e11efd09a45dd1583f9d9991432d1d
+TOTAL=60 PASS=60 FAIL=0
+exit=0
+$ java tests/RunCases.java src/Temperature.java build T11 T17
+source_sha256=ecc68146a905dbb3006b2c13e1b49324b66e7126b3403c85e6692388f61c7096
+suite_sha256=6168aebf20031e0fb6c77b3a417b4e9fa644b40f61b7e09a419c73562de68f32
+class_sha256=a2d89e93dc137288379a538b8d6e5cba59e11efd09a45dd1583f9d9991432d1d
+TOTAL=2 PASS=2 FAIL=0
+id	rules	args	expectedOut	actualOut	expectedErr	actualErr	expectedExit	actualExit	status	boundary
+T11	R05,R07,R09,R10	["C2F","-273.15"]	-459.67 F\n	-459.67 F\n			0	0	PASS	Минимум °C
+T17	R06,R08,R09,R10	["F2C","-459.67"]	-273.15 C\n	-273.15 C\n			0	0	PASS	Минимум °F
+exit=0
+$ javac -encoding UTF-8 --release 17 -d build/before evidence/before/Temperature.java
+exit=0
+$ java tests/RunCases.java evidence/before/Temperature.java build/before > before.tsv
+source_sha256=af849bef6b6c2e54cb945782ebdd02ede135cf80510f16334a05041a22acf547
+suite_sha256=6168aebf20031e0fb6c77b3a417b4e9fa644b40f61b7e09a419c73562de68f32
+class_sha256=10528006638e9e6fac5ce29dea6fd6d6cf267e5178b0395efea6b370644ab34a
+TOTAL=60 PASS=58 FAIL=2
+exit=1
+$ javac -encoding UTF-8 --release 17 -d build/after evidence/after/Temperature.java
+exit=0
+$ java tests/RunCases.java evidence/after/Temperature.java build/after T10 T11 T12 T13 T14 T15 T16 T17 T18 T19 T20 T21 > related.tsv
+source_sha256=ecc68146a905dbb3006b2c13e1b49324b66e7126b3403c85e6692388f61c7096
+suite_sha256=6168aebf20031e0fb6c77b3a417b4e9fa644b40f61b7e09a419c73562de68f32
+class_sha256=a2d89e93dc137288379a538b8d6e5cba59e11efd09a45dd1583f9d9991432d1d
+TOTAL=12 PASS=12 FAIL=0
+exit=0
+$ java tests/RunCases.java evidence/after/Temperature.java build/after > after.tsv
+source_sha256=ecc68146a905dbb3006b2c13e1b49324b66e7126b3403c85e6692388f61c7096
+suite_sha256=6168aebf20031e0fb6c77b3a417b4e9fa644b40f61b7e09a419c73562de68f32
+class_sha256=a2d89e93dc137288379a538b8d6e5cba59e11efd09a45dd1583f9d9991432d1d
+TOTAL=60 PASS=60 FAIL=0
+exit=0
